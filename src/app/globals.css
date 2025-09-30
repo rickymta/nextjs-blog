@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground-rgb: 0, 0, 0;
+  --background-start-rgb: 214, 219, 220;
+  --background-end-rgb: 255, 255, 255;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --foreground-rgb: 255, 255, 255;
+    --background-start-rgb: 0, 0, 0;
+    --background-end-rgb: 0, 0, 0;
+  }
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background: linear-gradient(
+      to bottom,
+      transparent,
+      rgb(var(--background-end-rgb))
+    )
+    rgb(var(--background-start-rgb));
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Reading Mode Styles */
+.reading-mode {
+  font-family: 'Georgia', 'Times New Roman', serif;
+  line-height: 1.8;
+  max-width: 650px;
+  margin: 0 auto;
+  padding: 2rem;
+  background: #fefefe;
+  color: #333;
+}
+
+.dark .reading-mode {
+  background: #1a1a1a;
+  color: #e0e0e0;
+}
+
+.reading-mode h1,
+.reading-mode h2,
+.reading-mode h3 {
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.reading-mode p {
+  margin-bottom: 1.5rem;
+  text-align: justify;
+}
+
+.reading-mode blockquote {
+  border-left: 4px solid #ddd;
+  padding-left: 1rem;
+  margin: 1.5rem 0;
+  font-style: italic;
+}
+
+.dark .reading-mode blockquote {
+  border-left-color: #555;
+}
